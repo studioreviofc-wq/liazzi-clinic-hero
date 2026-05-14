@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LIAZZI Clinic — Cuidado completo para sua pele, corpo e saúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --cream:        #F5F2EE;
+    --cream-soft:   #EBE3DC;
+    --sand:         #CCBAA7;
+    --sand-deep:    #B89F84;
+    --bronze:       #99754E;
+    --bronze-ink:   #6E5436;
+    --ink:          #2A211A;
+  }
+
+  html, body { background: var(--cream); color: var(--ink); }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .font-display { font-family: 'Marcellus', 'Cardo', Georgia, serif; }
+
+  /* Subtle paper grain — almost imperceptible, gives the bg a tactile feel */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    opacity: 0.55; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.6  0 0 0 0 0.46  0 0 0 0 0.31  0 0 0 0.085 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Headline — editorial weight contrast and tight optical tracking */
+  .headline {
+    font-family: 'Marcellus', serif;
+    color: var(--bronze);
+    font-size: clamp(2.55rem, 4.4vw + 0.6rem, 5.3rem);
+    line-height: 0.98;
+    letter-spacing: -0.018em;
+    font-weight: 400;
+  }
+  .headline em {
+    font-family: 'Marcellus', serif;
+    font-style: italic;
+    color: var(--bronze-ink);
+    letter-spacing: -0.012em;
+  }
+
+  /* Sub-pre-headline kicker — small caps tracked, single use, not repeated as scaffolding */
+  .kicker {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sand-deep);
+  }
+  .kicker .dot { color: var(--bronze); }
+
+  .subhead {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1rem, 0.6vw + 0.85rem, 1.16rem);
+    line-height: 1.55;
+    color: #5b4b3d;
+    max-width: 36ch;
+    font-weight: 400;
+  }
+
+  /* CTA — bronze fill, cream ink, clean ring on hover */
+  .cta-primary {
+    background: var(--bronze);
+    color: var(--cream);
+    padding: 1.05rem 1.7rem;
+    border-radius: 999px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    font-size: 0.96rem;
+    letter-spacing: 0.005em;
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    transition: background 280ms cubic-bezier(.2,.8,.2,1), transform 280ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 1px 0 rgba(110,84,54,0.2), 0 12px 30px -16px rgba(110,84,54,0.55);
+  }
+  .cta-primary:hover {
+    background: var(--bronze-ink);
+    transform: translateY(-1px);
+    box-shadow: 0 1px 0 rgba(110,84,54,0.25), 0 18px 36px -14px rgba(110,84,54,0.6);
+  }
+  .cta-primary .arrow {
+    width: 18px; height: 18px; display: inline-block;
+    transition: transform 320ms cubic-bezier(.2,.8,.2,1);
+  }
+  .cta-primary:hover .arrow { transform: translateX(3px); }
+
+  .cta-secondary {
+    color: var(--bronze-ink);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    letter-spacing: 0.005em;
+    border-bottom: 1px solid rgba(153,117,78,0.35);
+    padding-bottom: 2px;
+    transition: border-color 240ms ease, color 240ms ease;
+  }
+  .cta-secondary:hover { color: var(--bronze); border-color: var(--bronze); }
+
+  .trust-seal {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sand-deep);
+    font-weight: 500;
+  }
+  .trust-seal .sep { color: var(--bronze); margin: 0 0.7rem; }
+
+  /* Top bar */
+  .topbar { border-bottom: 1px solid rgba(184,159,132,0.32); }
+  .wordmark {
+    font-family: 'Marcellus', serif;
+    color: var(--bronze);
+    font-size: 1.35rem;
+    letter-spacing: 0.32em;
+  }
+  .wordmark .mark-sub {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    color: var(--sand-deep);
+    font-size: 0.58rem;
+    letter-spacing: 0.36em;
+    margin-top: 1px;
+  }
+  .nav-link {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    color: #5b4b3d;
+    letter-spacing: 0.04em;
+    transition: color 200ms ease;
+  }
+  .nav-link:hover { color: var(--bronze); }
+
+  /* Editorial collage — asymmetric grid */
+  .collage {
+    display: grid;
+    grid-template-columns: 1.42fr 1fr;
+    grid-template-rows: 1.18fr 1fr;
+    gap: clamp(0.7rem, 1.1vw, 1.05rem);
+    height: 100%;
+    min-height: 560px;
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--cream-soft);
+  }
+  .tile img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    transition: transform 1200ms cubic-bezier(.2,.8,.2,1);
+    filter: saturate(0.92) contrast(1.02);
+  }
+  .tile:hover img { transform: scale(1.06); }
+
+  .tile-main { grid-row: span 2; }
+
+  /* Decorative texture block — replaces the would-be 4th image */
+  .tile-texture {
+    background:
+      radial-gradient(120% 80% at 30% 0%, rgba(204,186,167,0.85), rgba(235,227,220,0.7) 50%, var(--cream-soft) 100%),
+      var(--cream-soft);
+    position: relative;
+    border-radius: 4px;
+  }
+  .tile-texture::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' preserveAspectRatio='none'><g fill='none' stroke='%2399754E' stroke-opacity='0.18' stroke-width='1'><path d='M0,210 C150,170 300,250 450,200 600,150 720,210 900,180'/><path d='M0,250 C150,210 300,290 450,240 600,190 720,250 900,220'/><path d='M0,290 C150,250 300,330 450,280 600,230 720,290 900,260'/><path d='M0,330 C150,290 300,370 450,320 600,270 720,330 900,300'/></g></svg>");
+    background-size: 130% 130%;
+    background-position: center;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+  }
+
+  /* Floating editorial label on the main tile */
+  .tile-tag {
+    position: absolute;
+    bottom: 22px; left: 22px;
+    background: rgba(245,242,238,0.92);
+    backdrop-filter: blur(2px);
+    padding: 9px 14px;
+    border-radius: 999px;
+    color: var(--bronze);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid rgba(184,159,132,0.45);
+  }
+
+  /* Texture-block caption */
+  .tex-caption {
+    position: absolute;
+    bottom: 18px; left: 20px; right: 20px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Marcellus', serif;
+    color: var(--bronze-ink);
+    font-size: 0.95rem;
+    line-height: 1.25;
+    font-style: italic;
+  }
+  .tex-caption .rule {
+    flex: 0 0 36px; height: 1px;
+    background: var(--bronze);
+    opacity: 0.7;
+  }
+
+  /* Bronze hairline accent left of headline cluster */
+  .accent-rule {
+    width: 36px; height: 1px;
+    background: var(--bronze);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+
+  /* Page-load reveal */
+  .reveal { opacity: 0; transform: translateY(14px); animation: rise 900ms cubic-bezier(.2,.8,.2,1) forwards; }
+  .reveal.d-1 { animation-delay: 80ms; }
+  .reveal.d-2 { animation-delay: 200ms; }
+  .reveal.d-3 { animation-delay: 340ms; }
+  .reveal.d-4 { animation-delay: 480ms; }
+  .reveal.d-5 { animation-delay: 600ms; }
+  .reveal.d-6 { animation-delay: 720ms; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tile-reveal { opacity: 0; transform: scale(1.04); animation: tileIn 1100ms cubic-bezier(.2,.8,.2,1) forwards; }
+  .tile-reveal.t-1 { animation-delay: 200ms; }
+  .tile-reveal.t-2 { animation-delay: 380ms; }
+  .tile-reveal.t-3 { animation-delay: 520ms; }
+  .tile-reveal.t-4 { animation-delay: 660ms; }
+  @keyframes tileIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @media (max-width: 960px) {
+    .collage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      min-height: 0;
+    }
+    .tile-main { grid-row: span 1; grid-column: span 2; aspect-ratio: 16/10; }
+    .tile-secondary { aspect-ratio: 4/5; }
+    .tile-texture { aspect-ratio: 4/5; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .tile-reveal { opacity: 1; transform: none; animation: none; }
+    .tile img { transform: none; }
+  }
+</style>
+</head>
+<body class="relative overflow-x-hidden">
+
+  <div class="grain"></div>
+
+  <!-- Top bar -->
+  <header class="topbar relative z-10">
+    <div class="max-w-[1480px] mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
+      <a href="#" class="wordmark leading-none reveal d-1">
+        LIAZZI
+        <span class="mark-sub">Clínica · São Paulo</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-9 reveal d-2">
+        <a href="#especialidades" class="nav-link">Especialidades</a>
+        <a href="#equipe" class="nav-link">Equipe médica</a>
+        <a href="#experiencia" class="nav-link">A experiência</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+      <a href="#agendar" class="cta-secondary reveal d-2">Agendar consulta</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative z-10">
+    <div class="max-w-[1480px] mx-auto px-6 lg:px-12 pt-14 lg:pt-20 pb-20 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+        <!-- LEFT — copy + authority -->
+        <div class="lg:col-span-5 flex flex-col">
+
+          <!-- Pre-headline -->
+          <div class="kicker mb-9 lg:mb-11 reveal d-1">
+            <span class="accent-rule"></span>
+            Clínica médica integrada<span class="dot mx-2">·</span>dermatologia, nutrologia &amp; cuidado personalizado
+          </div>
+
+          <!-- Headline -->
+          <h1 class="headline reveal d-2">
+            Cuidado <em>completo</em><br />
+            para sua pele,<br />
+            corpo e saúde<br />
+            <span style="color: var(--bronze-ink); font-style: italic; font-size: 0.78em; display: inline-block; margin-top: 0.35rem;">em uma experiência médica premium.</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="subhead mt-10 lg:mt-12 reveal d-3">
+            Na <span style="color: var(--bronze); font-weight: 500;">LIAZZI Clinic</span>, dermatologia, nutrologia e especialidades complementares se unem para oferecer um acompanhamento 360°, pensado para tratar você com profundidade, segurança e alto padrão.
+          </p>
+
+          <!-- CTA cluster -->
+          <div class="mt-10 lg:mt-12 flex flex-wrap items-center gap-x-7 gap-y-4 reveal d-4">
+            <a href="#agendar" class="cta-primary">
+              Agendar avaliação
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#metodo" class="cta-secondary">
+              Conhecer o método LIAZZI
+            </a>
+          </div>
+
+          <p class="mt-5 reveal d-5" style="font-family: 'Manrope', sans-serif; font-size: 0.88rem; color: #6f5e4f; max-width: 38ch; line-height: 1.55;">
+            Atendimento personalizado, ambiente sofisticado e plano de cuidado feito para você.
+          </p>
+
+          <!-- Trust seal -->
+          <div class="mt-14 lg:mt-20 pt-7 reveal d-6" style="border-top: 1px solid rgba(184,159,132,0.32);">
+            <div class="trust-seal">
+              Dermatologia <span class="sep">·</span> Nutrologia <span class="sep">·</span> Cuidado integrado
+            </div>
+            <div class="mt-4 flex items-center gap-6" style="font-family: 'Manrope', sans-serif; font-size: 0.78rem; color: var(--sand-deep); letter-spacing: 0.04em;">
+              <span class="inline-flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-3.5L6 21l1.5-7L2 9.5 9 9z"/></svg>
+                Equipe médica especializada
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Acompanhamento contínuo
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT — editorial collage -->
+        <div class="lg:col-span-7 relative">
+
+          <!-- Decorative editorial number, floating -->
+          <div class="hidden lg:block absolute -top-10 -left-6 z-10 reveal d-1" style="font-family: 'Marcellus', serif; color: var(--sand-deep); font-size: 0.72rem; letter-spacing: 0.36em; text-transform: uppercase;">
+            <span style="display:inline-block; width: 24px; height: 1px; background: var(--bronze); vertical-align: middle; margin-right: 10px;"></span>
+            01 — Cuidado integral
+          </div>
+
+          <div class="collage">
+
+            <!-- Main image: skin / face, soft natural light -->
+            <figure class="tile tile-main tile-reveal t-1">
+              <img
+                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1200&q=85"
+                alt="Pele saudável em luz natural suave, retrato em close de cuidado dermatológico"
+                loading="eager"
+              />
+              <div class="tile-tag">Dermatologia</div>
+            </figure>
+
+            <!-- Top right: capsules / supplements (nutrology, no cliché) -->
+            <figure class="tile tile-secondary tile-reveal t-2">
+              <img
+                src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=900&q=85"
+                alt="Cápsulas e suplementos prescritos, detalhe de protocolo nutrológico personalizado"
+                loading="eager"
+              />
+            </figure>
+
+            <!-- Bottom right: texture/abstract block (cream + organic waves) -->
+            <figure class="tile tile-texture tile-reveal t-3" aria-hidden="true">
+              <div class="tex-caption">
+                <span class="rule"></span>
+                <span>Cuidado em camadas, sob medida.</span>
+              </div>
+            </figure>
+
+          </div>
+
+          <!-- Small footer-row: a third row of one wide image (consultation/anamnese) — keeps the medical signal explicit -->
+          <div class="mt-3" style="display:grid; grid-template-columns: 1fr 1.42fr; gap: clamp(0.7rem, 1.1vw, 1.05rem);">
+            <!-- Filler that aligns with the texture column -->
+            <div class="hidden lg:flex items-end" style="padding-left: 4px;">
+              <div style="font-family: 'Manrope', sans-serif; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sand-deep); font-weight: 500;">
+                <span style="color: var(--bronze);">→</span>&nbsp;&nbsp;Da consulta ao acompanhamento
+              </div>
+            </div>
+            <figure class="tile tile-reveal t-4" style="aspect-ratio: 21/8;">
+              <img
+                src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=1400&q=85"
+                alt="Atendimento médico humanizado em consultório, momento de anamnese"
+                loading="eager"
+              />
+            </figure>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
